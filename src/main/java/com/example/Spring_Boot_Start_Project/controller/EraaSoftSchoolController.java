@@ -50,8 +50,5 @@ public class EraaSoftSchoolController {
         return ResponseEntity.ok(eraaSoftSchoolService.getById(id));
     }
 
-    @GetMapping("/student/user-name/{userName}")
-    ResponseEntity<EraaSoftSchoolDTO> getStudentById (@PathVariable String userName) {
-        return ResponseEntity.ok(eraaSoftSchoolService.getByUserName(userName));
-    }
+    
 }
