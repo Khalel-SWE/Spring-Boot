@@ -5,7 +5,10 @@ import com.example.Spring_Boot_Start_Project.service.EraaSoftSchoolService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/eraa-soft")
@@ -36,5 +39,19 @@ public class EraaSoftSchoolController {
                 ResponseEntity.notFound().build();
     }
 
-    
+    @GetMapping("/students")
+    @PreAuthorize("hasRole('ADMEN')")
+    ResponseEntity<List<EraaSoftSchoolDTO>> getAllStudent() {
+        return ResponseEntity.ok(eraaSoftSchoolService.getAll());
+    }
+
+    @GetMapping("/student/{id}")
+    ResponseEntity<EraaSoftSchoolDTO> getStudentById (@PathVariable Long id) {
+        return ResponseEntity.ok(eraaSoftSchoolService.getById(id));
+    }
+
+    @GetMapping("/student/user-name/{userName}")
+    ResponseEntity<EraaSoftSchoolDTO> getStudentById (@PathVariable String userName) {
+        return ResponseEntity.ok(eraaSoftSchoolService.getByUserName(userName));
+    }
 }
