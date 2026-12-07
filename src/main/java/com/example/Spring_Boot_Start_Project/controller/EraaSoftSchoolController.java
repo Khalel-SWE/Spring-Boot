@@ -16,10 +16,7 @@ public class EraaSoftSchoolController {
 
     private EraaSoftSchoolService eraaSoftSchoolService;
 
-    @Autowired
-    public EraaSoftSchoolController(EraaSoftSchoolService eraaSoftSchoolService) {
-        this.eraaSoftSchoolService = eraaSoftSchoolService;
-    }
+    
 
     @PostMapping("/save-student")
     ResponseEntity<EraaSoftSchoolDTO> addStudent (@RequestBody @Valid EraaSoftSchoolDTO eraaSoftSchool) {
