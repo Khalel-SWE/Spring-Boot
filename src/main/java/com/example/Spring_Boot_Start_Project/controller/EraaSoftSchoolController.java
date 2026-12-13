@@ -2,7 +2,6 @@ package com.example.Spring_Boot_Start_Project.controller;
 
 import com.example.Spring_Boot_Start_Project.dto.EraaSoftSchoolDTO;
 import com.example.Spring_Boot_Start_Project.service.EraaSoftSchoolService;
-import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -21,10 +20,7 @@ public class EraaSoftSchoolController {
         this.eraaSoftSchoolService = eraaSoftSchoolService;
     }
 
-    @PostMapping("/save-student")
-    ResponseEntity<EraaSoftSchoolDTO> addStudent (@RequestBody @Valid EraaSoftSchoolDTO eraaSoftSchool) {
-        return ResponseEntity.ok(eraaSoftSchoolService.save(eraaSoftSchool));
-    }
+    
 
     @PutMapping("/update-student")
     ResponseEntity<EraaSoftSchoolDTO> updateStudent (@RequestBody EraaSoftSchoolDTO eraaSoftSchool) {
