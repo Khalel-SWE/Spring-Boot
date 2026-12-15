@@ -39,11 +39,7 @@ public class EraaSoftSchoolController {
                 ResponseEntity.notFound().build();
     }
 
-    @GetMapping("/students")
-    @PreAuthorize("hasRole('ADMEN')")
-    ResponseEntity<List<EraaSoftSchoolDTO>> getAllStudent() {
-        return ResponseEntity.ok(eraaSoftSchoolService.getAll());
-    }
+
 
     @GetMapping("/student/{id}")
     ResponseEntity<EraaSoftSchoolDTO> getStudentById (@PathVariable Long id) {
