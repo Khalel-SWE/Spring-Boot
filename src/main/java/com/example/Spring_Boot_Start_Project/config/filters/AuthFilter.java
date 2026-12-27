@@ -35,8 +35,7 @@ public class AuthFilter extends OncePerRequestFilter {
             return;
         }
 
-        token = token.substring(7);
-        AccountDto accountDto = tokenHandler.validateToken(token);
+        
 
         if(Objects.isNull(accountDto)) {
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
