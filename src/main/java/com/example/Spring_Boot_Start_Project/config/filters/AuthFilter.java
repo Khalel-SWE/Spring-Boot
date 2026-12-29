@@ -57,11 +57,5 @@ public class AuthFilter extends OncePerRequestFilter {
                 new SimpleGrantedAuthority("ROLE_" + roleDto.getRoleName())).collect(Collectors.toList());
     }
 
-    @Override
-    protected boolean shouldNotFilter(HttpServletRequest request) throws ServletException {
-        if (request.getRequestURI().contains("login") || request.getRequestURI().contains("signup")) {
-            return true;
-        }
-        return false;
-    }
+    
 }
